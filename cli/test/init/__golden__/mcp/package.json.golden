@@ -35,7 +35,7 @@
     "@kohaku-ui/spec-core": "^<CLI_VERSION>",
     "@modelcontextprotocol/node": "^2.1.1",
     "@modelcontextprotocol/server": "^2.3.1",
-    "hono": "^4.13.8",
+    "hono": "^4.13.16",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "zod": "^4.6.5"

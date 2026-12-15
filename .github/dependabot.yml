@@ -119,10 +119,15 @@ updates:
       prefix: "chore(deps)"
     groups:
       # One PR per run for the whole Python workspace: every package here only touches python/uv.lock, so
-      # separate PRs just conflict with each other on that one file.
+      # separate PRs just conflict with each other on that one file. Minor/patch only: the pyproject floors
+      # have no upper bound, so a major (google-genai 3.x in December 2026) would otherwise ride along and
+      # fail the whole grouped PR. A major gets its own PR and its own review (ADR-0002).
       python:
         patterns:
           - "*"
+        update-types:
+          - "minor"
+          - "patch"
 
   # ---------------------------------------------------------------------------------------------------
   # github-actions (workflow pinned action versions — all files under .github/workflows/)
