@@ -82,7 +82,7 @@ jobs:
           ref: ${{ steps.plan.outputs.ref }}
           fetch-depth: 0 # needed for the "tag is on main" check below
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .node-version
           # Deliberately no `cache: pnpm` in the release workflow: a restored cache is a supply-chain input
@@ -149,7 +149,7 @@ jobs:
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       # No `registry-url` here: it would write an `_authToken=${NODE_AUTH_TOKEN}` line into .npmrc, and
       # pnpm refuses to start when that variable is unset. The default registry is npmjs.org anyway.
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .node-version
           # Deliberately no `cache: pnpm` in the release workflow: a restored cache is a supply-chain input
@@ -231,7 +231,7 @@ jobs:
           ref: ${{ needs.verify.outputs.ref }}
       # setup-uv stopped publishing floating major/minor tags after v7 (no `@v10` ref exists), so the full
       # version tag is required here; Dependabot still bumps exact tags.
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: "3.13" # = requires-python's floor (CONTRIBUTING.md §2)
           # Deliberately no enable-cache here: a restored cache is a supply-chain input, and this job
