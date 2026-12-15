@@ -130,7 +130,10 @@ describe("a11y (axe structural rules) per tab", () => {
       const { container } = renderInAdmin(<AnalyticsTab />, { handlers });
       await screen.findByText("sales.trend");
       const pill = screen.getByText("generated").closest("span") as HTMLElement;
-      expect(getComputedStyle(pill).color).toBe("var(--kohaku-color-subtle, #475569)");
+      // The computed color is the dark value (#aab2c0) resolved through the pill's `var(--kohaku-color-subtle, #475569)`,
+      // not the #475569 fallback (rgb(71, 85, 105)). Browsers resolve var() in computed style, and so does jsdom >= 31;
+      // older jsdom returned the unresolved `var(...)` text here.
+      expect(getComputedStyle(pill).color).toBe("rgb(170, 178, 192)");
       expect((await axe.run(container, AXE_OPTIONS)).violations).toEqual([]);
     } finally {
       document.body.style.removeProperty("--kohaku-color-subtle");

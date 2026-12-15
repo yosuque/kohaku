@@ -149,6 +149,16 @@ describe("overlay.toast (WC): auto-dismiss timer and role", () => {
     vi.useRealTimers();
   });
 
+  /**
+   * Under fake timers, drains the one-shot task jsdom >= 31 queues (through `setImmediate`) when a `<style>` element is
+   * inserted: it fires that element's `load` event, as a real browser does. The surface's style sheet is such an
+   * element, so without this drain `vi.getTimerCount()` also counts jsdom's own task and not only the toast timer.
+   * The toast's own timer (>= 1 ms) is untouched by a 0 ms advance.
+   */
+  function flushStyleLoadTask() {
+    vi.advanceTimersByTime(0);
+  }
+
   function toastSpec(props: Record<string, unknown>) {
     return buildSpec({
       state: { toastOpen: true },
@@ -183,6 +193,7 @@ describe("overlay.toast (WC): auto-dismiss timer and role", () => {
   it("when durationMs is omitted, no timer is set and it does not disappear", () => {
     vi.useFakeTimers();
     const surface = mount(toastSpec({ message: "Close it manually" }));
+    flushStyleLoadTask();
     expect(vi.getTimerCount()).toBe(0);
     vi.advanceTimersByTime(60000);
     expect(byKohaku(surface, "t")).not.toBeNull();
@@ -199,6 +210,7 @@ describe("overlay.toast (WC): auto-dismiss timer and role", () => {
   it("on disconnect, clears the timer (no late firing)", () => {
     vi.useFakeTimers();
     const surface = mount(toastSpec({ message: "Saved", durationMs: 5000 }));
+    flushStyleLoadTask();
     expect(vi.getTimerCount()).toBe(1);
     surface.remove();
     expect(vi.getTimerCount()).toBe(0);
