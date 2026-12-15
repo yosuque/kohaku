@@ -28,7 +28,7 @@
     "@kohaku-ui/renderer-core": "^<CLI_VERSION>",
     "@kohaku-ui/renderer-react": "^<CLI_VERSION>",
     "@kohaku-ui/spec-core": "^<CLI_VERSION>",
-    "hono": "^4.13.16",
+    "hono": "^5.0.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "zod": "^4.6.5"
