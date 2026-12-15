@@ -13,7 +13,7 @@ allowBuilds:
 catalog:
   typescript: 7.0.2
   zod: ^4.6.5
-  hono: ^4.13.8
+  hono: ^4.13.16
   "@hono/node-server": ^2.1.6
   react: 19.3.1
   react-dom: 19.3.1
@@ -67,3 +67,9 @@ catalog:
 minimumReleaseAgeExclude: []
 
 # `onlyBuiltDependencies` was removed in pnpm 12; `allowBuilds` above is its replacement.
+
+# pnpm 12.28 asks before a dependency installs the agent "skills" it ships (`pnpm approve`). `ai` ships some;
+# nothing in this repository uses them, so the request is denied rather than left pending on every install.
+permissions:
+  ai:
+    skills: false

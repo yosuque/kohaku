@@ -5,7 +5,7 @@
  * against (CI fails on drift, and a render test asserts the match in both directions).
  */
 export const EXTERNAL_VERSIONS = {
-  hono: "^4.13.8",
+  hono: "^4.13.16",
   "@hono/node-server": "^2.1.6",
   zod: "^4.6.5",
   react: "19.3.1",
