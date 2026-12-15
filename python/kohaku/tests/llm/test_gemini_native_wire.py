@@ -88,6 +88,29 @@ def test_request_url_and_key_header_match_the_cross_language_golden(
         _run(replace(base, base_url=case["baseUrl"]))
 
         assert len(requests) == 1, case
-        # The SDK's own default is `…/v1beta/models/m:generateContent`; gateways get the same path.
+        # The adapter pins `v1beta` (the SDK's own default differs between majors); gateways get the same path.
         assert str(requests[0].url) == case["requestUrl"], case
         assert requests[0].headers["x-goog-api-key"] == "k"
+
+
+def test_api_version_is_passed_explicitly_rather_than_left_to_the_sdk_default(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # google-genai 3.x defaults to `v1`, 1.x / 2.x to `v1beta`. The URL test above only proves the pin under
+    # whichever SDK the lockfile resolves, so this asserts what the adapter hands the SDK, on every version.
+    seen: list[Any] = []
+    real_cls = genai.Client
+
+    def build(**kwargs: Any) -> Any:
+        seen.append(kwargs["http_options"].api_version)
+        return real_cls(**kwargs)
+
+    monkeypatch.setattr(genai, "Client", build)
+    base = resolve_llm_env(
+        {"KOHAKU_LLM_PROVIDER": "gemini", "KOHAKU_LLM_API_KEY": "k", "KOHAKU_LLM_MODEL": "m"}
+    )
+
+    for base_url in ("", "https://gw.example", "https://gw.example/v1beta"):
+        create_gemini_native_llm(replace(base, base_url=base_url), deps=DEPS)
+
+    assert seen == ["v1beta", "v1beta", "v1beta"]

@@ -25,7 +25,7 @@ from dataclasses import dataclass
 from typing import Any, Protocol
 
 from ..abort import AbortSignal, TimeoutAbortError
-from ..base_url import normalize_vendor_base_url
+from ..base_url import GEMINI_API_VERSION, normalize_vendor_base_url
 from ..env import LlmConfig
 from ..port import (
     GenerateObjectRequest,
@@ -213,12 +213,18 @@ def _build_sdk_transports(config: LlmConfig) -> tuple[GeminiTransport, GeminiStr
             "Run `pip install 'kohaku-ui[gemini]'`.",
         ) from err
 
-    client_kwargs: dict[str, Any] = {"api_key": config.api_key or "not-required"}
+    # The API version is pinned here rather than left to the SDK: google-genai 3.x changed its default from
+    # `v1beta` to `v1`, and the `gemini` extra has no upper bound, so the SDK default is not a stable contract.
+    # `v1beta` is what the TypeScript provider and the `llmBaseUrl` cross-language golden use.
+    http_options_kwargs: dict[str, Any] = {"api_version": GEMINI_API_VERSION}
     # The vendor root without `/v1beta`: google-genai appends the API version itself (see base_url.py).
     base_url = normalize_vendor_base_url(config.provider, config.base_url)
     if base_url is not None:
-        client_kwargs["http_options"] = types.HttpOptions(base_url=base_url)
-    client = genai.Client(**client_kwargs)
+        http_options_kwargs["base_url"] = base_url
+    client = genai.Client(
+        api_key=config.api_key or "not-required",
+        http_options=types.HttpOptions(**http_options_kwargs),
+    )
     return _SdkTransport(client, config), _SdkStreamTransport(client, config)
 
 
