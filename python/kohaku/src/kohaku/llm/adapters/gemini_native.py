@@ -216,14 +216,19 @@ def _build_sdk_transports(config: LlmConfig) -> tuple[GeminiTransport, GeminiStr
     # The API version is pinned here rather than left to the SDK: google-genai 3.x changed its default from
     # `v1beta` to `v1`, and the `gemini` extra has no upper bound, so the SDK default is not a stable contract.
     # `v1beta` is what the TypeScript provider and the `llmBaseUrl` cross-language golden use.
-    http_options_kwargs: dict[str, Any] = {"api_version": GEMINI_API_VERSION}
-    # The vendor root without `/v1beta`: google-genai appends the API version itself (see base_url.py).
-    base_url = normalize_vendor_base_url(config.provider, config.base_url)
-    if base_url is not None:
-        http_options_kwargs["base_url"] = base_url
+    # `base_url` is the vendor root without `/v1beta`: google-genai appends the API version itself (see
+    # base_url.py); None keeps the SDK's own endpoint.
+    http_options = types.HttpOptions(
+        api_version=GEMINI_API_VERSION,
+        base_url=normalize_vendor_base_url(config.provider, config.base_url),
+    )
+    # `vertexai=False`: this adapter speaks the Gemini Developer API (API key, `x-goog-api-key`), like the
+    # TypeScript provider. Left unset, the SDK switches to Vertex AI when GOOGLE_GENAI_USE_VERTEXAI is set in
+    # the environment, where the pinned `v1beta` is not a valid version (Vertex uses `v1beta1`).
     client = genai.Client(
         api_key=config.api_key or "not-required",
-        http_options=types.HttpOptions(**http_options_kwargs),
+        vertexai=False,
+        http_options=http_options,
     )
     return _SdkTransport(client, config), _SdkStreamTransport(client, config)
 

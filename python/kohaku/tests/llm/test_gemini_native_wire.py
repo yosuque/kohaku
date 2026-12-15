@@ -93,7 +93,7 @@ def test_request_url_and_key_header_match_the_cross_language_golden(
         assert requests[0].headers["x-goog-api-key"] == "k"
 
 
-def test_api_version_is_passed_explicitly_rather_than_left_to_the_sdk_default(
+def test_api_version_backend_and_base_url_are_passed_explicitly_rather_than_left_to_the_sdk(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     # google-genai 3.x defaults to `v1`, 1.x / 2.x to `v1beta`. The URL test above only proves the pin under
@@ -102,7 +102,8 @@ def test_api_version_is_passed_explicitly_rather_than_left_to_the_sdk_default(
     real_cls = genai.Client
 
     def build(**kwargs: Any) -> Any:
-        seen.append(kwargs["http_options"].api_version)
+        options = kwargs["http_options"]
+        seen.append((kwargs["vertexai"], options.api_version, options.base_url))
         return real_cls(**kwargs)
 
     monkeypatch.setattr(genai, "Client", build)
@@ -113,4 +114,26 @@ def test_api_version_is_passed_explicitly_rather_than_left_to_the_sdk_default(
     for base_url in ("", "https://gw.example", "https://gw.example/v1beta"):
         create_gemini_native_llm(replace(base, base_url=base_url), deps=DEPS)
 
-    assert seen == ["v1beta", "v1beta", "v1beta"]
+    assert seen == [
+        (False, "v1beta", None),
+        (False, "v1beta", "https://gw.example"),
+        (False, "v1beta", "https://gw.example"),
+    ]
+
+
+def test_the_vertex_environment_switch_does_not_move_the_adapter_off_the_developer_api(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # Left to the SDK, GOOGLE_GENAI_USE_VERTEXAI=true sends the request to aiplatform.googleapis.com, where the
+    # pinned `v1beta` is not a valid version.
+    monkeypatch.setenv("GOOGLE_GENAI_USE_VERTEXAI", "true")
+    requests = _install_mock(monkeypatch, lambda _req: httpx.Response(200, json=GEMINI_RESPONSE))
+    base = resolve_llm_env(
+        {"KOHAKU_LLM_PROVIDER": "gemini", "KOHAKU_LLM_API_KEY": "k", "KOHAKU_LLM_MODEL": "m"}
+    )
+
+    _run(base)
+
+    assert [str(r.url) for r in requests] == [
+        "https://generativelanguage.googleapis.com/v1beta/models/m:generateContent"
+    ]
