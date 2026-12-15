@@ -138,6 +138,18 @@ export const SIDEBAR_EN: SidebarGroup[] = [
         text: "0021. One verified runtime version = the floor",
         link: "/docs/adr/0021-ci-verifies-one-runtime-version-which-is-the-declared-floor",
       },
+      {
+        text: "0022. Gemini adapter pins API version and backend",
+        link: "/docs/adr/0022-python-gemini-adapter-pins-the-api-version-and-the-backend",
+      },
+      {
+        text: "0023. hono 5, single-major range",
+        link: "/docs/adr/0023-move-to-hono-5-and-publish-a-single-major-range",
+      },
+      {
+        text: "0024. Peer ranges may span majors",
+        link: "/docs/adr/0024-a-peer-dependency-may-span-several-majors",
+      },
     ],
   },
 ];
@@ -254,6 +266,18 @@ export const SIDEBAR_JA: SidebarGroup[] = [
       {
         text: "0021. 検証する 1 バージョンを下限にする",
         link: "/ja/docs/adr/0021-ci-verifies-one-runtime-version-which-is-the-declared-floor",
+      },
+      {
+        text: "0022. Gemini アダプタは API バージョンと backend を固定",
+        link: "/ja/docs/adr/0022-python-gemini-adapter-pins-the-api-version-and-the-backend",
+      },
+      {
+        text: "0023. hono 5、公開範囲は単一メジャー",
+        link: "/ja/docs/adr/0023-move-to-hono-5-and-publish-a-single-major-range",
+      },
+      {
+        text: "0024. peer 依存は複数メジャーを許容",
+        link: "/ja/docs/adr/0024-a-peer-dependency-may-span-several-majors",
       },
     ],
   },
