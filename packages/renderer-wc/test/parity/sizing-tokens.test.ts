@@ -57,6 +57,28 @@ function find(node: SemanticNode, pred: (n: SemanticNode) => boolean): SemanticN
   return undefined;
 }
 
+/**
+ * Reads a box shorthand (`padding`, `border-radius`) as its four longhands. `normalize` enumerates `el.style` by index,
+ * and the CSSOM only ever lists longhands there (a real browser does the same; jsdom >= 31 matches it, older jsdom
+ * kept the authored shorthand as one entry). Pinning each longhand is as strict as pinning the shorthand was.
+ */
+function box(
+  style: Record<string, string>,
+  longhands: readonly [string, string, string, string],
+): readonly [string | undefined, string | undefined, string | undefined, string | undefined] {
+  return [style[longhands[0]], style[longhands[1]], style[longhands[2]], style[longhands[3]]];
+}
+
+/** top, right, bottom, left */
+const PADDING = ["padding-top", "padding-right", "padding-bottom", "padding-left"] as const;
+/** top-left, top-right, bottom-right, bottom-left */
+const RADIUS = [
+  "border-top-left-radius",
+  "border-top-right-radius",
+  "border-bottom-right-radius",
+  "border-bottom-left-radius",
+] as const;
+
 describe("sizing-token parity: non-color tokens reach the rendered inline styles of both renderers", () => {
   afterEach(() => cleanupPair());
 
@@ -73,16 +95,32 @@ describe("sizing-token parity: non-color tokens reach the rendered inline styles
     ] as const) {
       const button = find(root, (n) => n.tag === "button" && n.attrs["data-kohaku"] === "btn");
       expect(button, `${label}: action.button`).toBeDefined();
-      expect(button!.style["border-radius"], `${label}: action.button borderRadius`).toBe("2px");
+      expect(box(button!.style, RADIUS), `${label}: action.button borderRadius`).toEqual([
+        "2px",
+        "2px",
+        "2px",
+        "2px",
+      ]);
       expect(button!.style["font-size"], `${label}: action.button fontSize`).toBe("17px");
 
       const metric = find(root, (n) => n.attrs["data-kohaku"] === "metric");
       expect(metric, `${label}: presentMetric`).toBeDefined();
-      expect(metric!.style["padding"], `${label}: presentMetric padding`).toBe("3px");
+      expect(box(metric!.style, PADDING), `${label}: presentMetric padding`).toEqual([
+        "3px",
+        "3px",
+        "3px",
+        "3px",
+      ]);
 
       const td = find(root, (n) => n.tag === "td");
       expect(td, `${label}: spreadsheet td`).toBeDefined();
-      expect(td!.style["padding"], `${label}: spreadsheet td padding`).toBe("5px 9px");
+      // `padding: 5px 9px` = 5px top/bottom, 9px left/right
+      expect(box(td!.style, PADDING), `${label}: spreadsheet td padding`).toEqual([
+        "5px",
+        "9px",
+        "5px",
+        "9px",
+      ]);
     }
   });
 });

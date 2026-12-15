@@ -36,7 +36,9 @@ describe("Phase 1: skeleton + static parts", () => {
     const surface = mount(spec);
     const grid = byKohaku(surface, "root")!;
     expect(grid.style.display).toBe("grid");
-    expect(grid.style.gridTemplateColumns).toBe("repeat(3, minmax(0, 1fr))");
+    // The authored value is `repeat(3, minmax(0, 1fr))`; the CSSOM serializes the zero length with its unit, as browsers
+    // do (jsdom >= 31 parses and serializes CSS itself and now matches them).
+    expect(grid.style.gridTemplateColumns).toBe("repeat(3, minmax(0px, 1fr))");
   });
 
   it("text.heading clamps level to 1..6 and reflects the color token inline", () => {
