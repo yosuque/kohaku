@@ -7,8 +7,11 @@ any pull request that changes published behaviour:
 pnpm changeset
 ```
 
-Pick the bump level, write a sentence a user of the package would understand, and commit the generated
-file under `.changeset/` with your change. Documentation-only or internal-tooling pull requests do not need
+Pick `patch`, write a sentence a user of the package would understand, and commit the generated file
+under `.changeset/` with your change. Dependency updates, bug fixes, refactoring, and small features or
+improvements are all patch releases; while the packages are 0.x a breaking change is too, with its text
+starting with **Breaking**. A `minor` or `major` bump is the maintainer's call for a particular release.
+See [CONTRIBUTING.md §11](../CONTRIBUTING.md#11-releases). Documentation-only or internal-tooling pull requests do not need
 one; CI reports the absence but does not block on it.
 
 ## The thirty packages move together
