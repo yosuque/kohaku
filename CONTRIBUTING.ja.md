@@ -22,7 +22,7 @@ Issue テンプレートはすべて `.github/ISSUE_TEMPLATE/` にあります�
 
 **ランタイムごとに検証するバージョンは 1 つだけで、それを下限として表明します。** CI は Node と Python をそれぞれちょうど 1 つのバージョンで実行し、それより古い版も新しい版も検証しません。パッケージが最低要件として表明する値(`engines.node`、`requires-python`)は常に CI が実際に実行したバージョンなので、検証していないことは約束しません。より新しい版でも動く想定ですが、検証はしていません。
 
-下限は自動ではなく、判断して引き上げます。少なくとも Node の新しい LTS 系列や Python の新しいマイナーバージョンが出たときに見直してください。引き上げは古いランタイムを使う利用者にとって破壊的変更なので、必ず changeset を付けます(パッケージが 0.x の間は `minor`)。
+下限は自動ではなく、判断して引き上げます。少なくとも Node の新しい LTS 系列や Python の新しいマイナーバージョンが出たときに見直してください。引き上げは古いランタイムを使う利用者にとって破壊的変更なので、必ず changeset を付けます。changeset は `patch` とし、本文を **Breaking** で始めます(§11)。
 
 - **Node** — `.node-version` が唯一の記録元です。全ワークフローの setup-node がこれを読み(`node-version-file`)、`pnpm meta:sync` / `pnpm init:versions` が公開する全パッケージの `engines.node`、root の `package.json`、`kohaku init` が生成するプロジェクトに `>=` その版を書き込みます(ずれると CI が失敗します)。引き上げ手順: `.node-version` を編集し、`pnpm regen` を実行し、`kohaku init` の golden を再生成し(§5)、README / CONTRIBUTING / docs/user-guide / AGENTS.md の版表記を(両言語とも)更新し、changeset を追加します。メジャーが変わる場合は pnpm catalog の `@types/node` も合わせて上げます。
 - **Python** — 1 つのファイルにはまとまっていないので、次をすべて同時に変えます: `python/pyproject.toml`・`python/kohaku/pyproject.toml`・`python/examples/sales-api/pyproject.toml` の `requires-python`、`python/kohaku/pyproject.toml` の classifiers、`python/pyproject.toml` の ruff `target-version` と mypy `python_version`、`.github/workflows/ci.yml` の `PYTHON_VERSION` と `release.yml` / `published-e2e.yml` の `python-version`。その後 `cd python && uv lock && uv sync && uv run ruff check --fix` を実行して Python の検証一式を通し、python/README と docs/user-guide を(両言語とも)更新し、changeset を追加します(Python 配布物には独自の changelog がなく、バージョンは TypeScript 側に従います)。
@@ -129,6 +129,14 @@ KOHAKU_UPDATE_INIT_GOLDEN=1 pnpm vitest run --project cli cli/test/init/render-g
 ```bash
 pnpm changeset
 ```
+
+**bump は `patch` を選んでください。** 依存ライブラリの更新、バグ修正、リファクタリング、規模の小さい機能追加や改善は、
+いずれも patch とします。ほとんどの PR がこれにあたります。パッケージが 0.x の間は、ランタイムの下限の引き上げや、
+公開 API に型が現れる依存のメジャー更新のような破壊的変更も同じです。bump は `patch` のままにし、changeset の本文を
+**Breaking** で始めて、CHANGELOG とリリースノートに明記されるようにします。`minor` や `major` は、特定のリリースについて
+メンテナが判断するもので、PR の側で選ぶものではありません。この規則のコストは利用者が負います。`^0.6.0`(や `~0.6.0`)の
+範囲は破壊的なものを含むすべての 0.6.x を受け入れるので、破壊的変更を自動で取り込みたくない利用者は版を完全に固定し、
+リリースノートを読んでから上げます。
 
 changeset を含む PR が `main` にマージされると、Version ワークフローが `chore(release): version packages`
 PR を作成・更新します。マージ前にこの PR の diff をレビューしてください: 30 パッケージのマニフェスト全て、30

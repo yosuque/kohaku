@@ -22,7 +22,7 @@ All issue templates are under `.github/ISSUE_TEMPLATE/`.
 
 **One verified version per runtime, and that version is the declared floor.** CI runs exactly one Node version and exactly one Python version; neither older nor newer releases are tested. What the packages declare as their minimum (`engines.node`, `requires-python`) is always the version CI actually ran, so nothing is promised that was not verified. Newer releases are expected to work but are not tested.
 
-The floors are raised deliberately, not automatically: review them at least when a new Node LTS line or a new Python minor version ships. Raising one is a breaking change for consumers on the older runtime, so it always comes with a changeset (`minor` while the packages are 0.x).
+The floors are raised deliberately, not automatically: review them at least when a new Node LTS line or a new Python minor version ships. Raising one is a breaking change for consumers on the older runtime, so it always comes with a changeset: a `patch` one whose text starts with **Breaking** (§11).
 
 - **Node** — `.node-version` is the single source. Every workflow's setup-node reads it (`node-version-file`), and `pnpm meta:sync` / `pnpm init:versions` write `>=` it into every published package's `engines.node`, the root `package.json` and the project `kohaku init` generates (CI fails on drift). To raise it: edit `.node-version`, run `pnpm regen`, regenerate the `kohaku init` goldens (§5), update the version in README / CONTRIBUTING / docs/user-guide / AGENTS.md (both languages), and add a changeset. If the new floor's major differs, bump `@types/node` in the pnpm catalog with it.
 - **Python** — no single file; change all of these together: `requires-python` in `python/pyproject.toml`, `python/kohaku/pyproject.toml` and `python/examples/sales-api/pyproject.toml`; the classifiers in `python/kohaku/pyproject.toml`; ruff's `target-version` and mypy's `python_version` in `python/pyproject.toml`; `PYTHON_VERSION` in `.github/workflows/ci.yml` and `python-version` in `release.yml` / `published-e2e.yml`. Then `cd python && uv lock && uv sync && uv run ruff check --fix`, run the full Python verification, update python/README and docs/user-guide (both languages), and add a changeset (the Python distribution has no changelog of its own; its version follows the TypeScript one).
@@ -129,6 +129,15 @@ changes published behaviour:
 ```bash
 pnpm changeset
 ```
+
+**Pick `patch`.** Dependency updates, bug fixes, refactoring, and small features or improvements all take
+a patch bump, and that covers nearly every pull request. While the packages are 0.x this also holds for a
+breaking change such as a raised runtime floor or a dependency major that the public API exposes: keep the
+bump at `patch` and start the changeset text with **Breaking**, so the CHANGELOG and the release notes say
+it. A `minor` or `major` bump is the maintainer's decision for a particular release, not a level a pull
+request picks. The cost of this rule falls on consumers: a `^0.6.0` (or `~0.6.0`) range accepts every
+0.6.x, breaking ones included, so a consumer who must not take a breaking change automatically pins an
+exact version and reads the release notes before moving it.
 
 Once a changeset-carrying pull request merges to `main`, the Version workflow opens or updates a
 `chore(release): version packages` pull request. Review that pull request's diff before merging it: it
