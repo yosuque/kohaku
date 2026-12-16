@@ -1,5 +1,16 @@
 # @kohaku-ui/sandbox
 
+## 0.6.1
+
+### Patch Changes
+
+- [#158](https://github.com/yosuque/kohaku/pull/158) [`5b25a58`](https://github.com/yosuque/kohaku/commit/5b25a58d91e2811c37a9c2e1f2405ea9ebad7334) Thanks [@yosuque](https://github.com/yosuque)! - The optional `jsdom` peer dependency of `@kohaku-ui/sandbox` (used only by `@kohaku-ui/sandbox/smoke`) is now `^30.1.1 || ^31.0.0` instead of `^30.1.1`, so a project can install either major. `createL2Smoke` uses only the `JSDOM` constructor, the window's event and `MessageEvent` APIs and `window.close()`, which are the same in both. This repository's own tests now run against jsdom 31.
+
+- [#138](https://github.com/yosuque/kohaku/pull/138) [`2f5fa15`](https://github.com/yosuque/kohaku/commit/2f5fa156e84262d3380d5fda9cfce133382e8589) Thanks [@yosuque](https://github.com/yosuque)! - **Breaking** — raise the minimum runtimes: Node from 24.22.1 to **26.12.1** and Python (the `kohaku-ui` distribution) from 3.12 to **3.13**. Every published package's `engines.node` is now `>=26.12.1`, and so is the `package.json` that `kohaku init` generates; `kohaku-ui` now declares `requires-python = ">=3.13"`. CI now verifies exactly one version of each runtime, and the declared floor is that version (CONTRIBUTING.md §2), so Node 24 and Python 3.12 are no longer tested. Projects still on Node 24 or Python 3.12 should upgrade before taking this release.
+- Updated dependencies [[`2f5fa15`](https://github.com/yosuque/kohaku/commit/2f5fa156e84262d3380d5fda9cfce133382e8589)]:
+  - @kohaku-ui/renderer-core@0.6.1
+  - @kohaku-ui/spec-core@0.6.1
+
 ## 0.6.0
 
 ### Patch Changes

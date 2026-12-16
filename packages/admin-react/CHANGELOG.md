@@ -1,5 +1,16 @@
 # @kohaku-ui/admin-react
 
+## 0.6.1
+
+### Patch Changes
+
+- [#138](https://github.com/yosuque/kohaku/pull/138) [`2f5fa15`](https://github.com/yosuque/kohaku/commit/2f5fa156e84262d3380d5fda9cfce133382e8589) Thanks [@yosuque](https://github.com/yosuque)! - **Breaking** — raise the minimum runtimes: Node from 24.22.1 to **26.12.1** and Python (the `kohaku-ui` distribution) from 3.12 to **3.13**. Every published package's `engines.node` is now `>=26.12.1`, and so is the `package.json` that `kohaku init` generates; `kohaku-ui` now declares `requires-python = ">=3.13"`. CI now verifies exactly one version of each runtime, and the declared floor is that version (CONTRIBUTING.md §2), so Node 24 and Python 3.12 are no longer tested. Projects still on Node 24 or Python 3.12 should upgrade before taking this release.
+- Updated dependencies [[`5b25a58`](https://github.com/yosuque/kohaku/commit/5b25a58d91e2811c37a9c2e1f2405ea9ebad7334), [`2f5fa15`](https://github.com/yosuque/kohaku/commit/2f5fa156e84262d3380d5fda9cfce133382e8589)]:
+  - @kohaku-ui/sandbox@0.6.1
+  - @kohaku-ui/client@0.6.1
+  - @kohaku-ui/renderer-core@0.6.1
+  - @kohaku-ui/spec-core@0.6.1
+
 ## 0.6.0
 
 ### Minor Changes

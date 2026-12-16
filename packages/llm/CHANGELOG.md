@@ -1,5 +1,17 @@
 # @kohaku-ui/llm
 
+## 0.6.1
+
+### Patch Changes
+
+- [#151](https://github.com/yosuque/kohaku/pull/151) [`4c9b0aa`](https://github.com/yosuque/kohaku/commit/4c9b0aaffdb8f60c264c6873ae4c12fc5ecbf0c5) Thanks [@yosuque](https://github.com/yosuque)! - Python port (`kohaku-ui` on PyPI): the native `gemini` adapter now passes the API version (`v1beta`) to the google-genai SDK explicitly instead of relying on the SDK's default. google-genai 3.x changed that default to `v1`, and the `gemini` extra (`google-genai>=1.0`) has no upper bound, so an install that resolved 3.x called `…/v1/models/<model>:generateContent` while the TypeScript port (and a 1.x / 2.x install) called `…/v1beta/…`. The adapter now calls `v1beta` whichever SDK version is installed (verified on google-genai 2.x and 3.x), with or without `KOHAKU_LLM_BASE_URL`.
+  
+  **Behaviour change** — the adapter also passes `vertexai=False`. It has always spoken the Gemini Developer API (API key, `x-goog-api-key`), like the TypeScript provider, but with `GOOGLE_GENAI_USE_VERTEXAI=true` in the environment the SDK silently switched it to Vertex AI. That environment variable no longer affects kohaku's `gemini` provider.
+  
+  No TypeScript change: `@kohaku-ui/llm` is listed only because a changeset must name an npm package, and the fixed group moves npm and PyPI to the same version.
+
+- [#138](https://github.com/yosuque/kohaku/pull/138) [`2f5fa15`](https://github.com/yosuque/kohaku/commit/2f5fa156e84262d3380d5fda9cfce133382e8589) Thanks [@yosuque](https://github.com/yosuque)! - **Breaking** — raise the minimum runtimes: Node from 24.22.1 to **26.12.1** and Python (the `kohaku-ui` distribution) from 3.12 to **3.13**. Every published package's `engines.node` is now `>=26.12.1`, and so is the `package.json` that `kohaku init` generates; `kohaku-ui` now declares `requires-python = ">=3.13"`. CI now verifies exactly one version of each runtime, and the declared floor is that version (CONTRIBUTING.md §2), so Node 24 and Python 3.12 are no longer tested. Projects still on Node 24 or Python 3.12 should upgrade before taking this release.
+
 ## 0.6.0
 
 ### Patch Changes
