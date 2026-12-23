@@ -254,7 +254,7 @@ catalogs:
       version: 15.1.0
     hono:
       specifier: ^5.0.3
-      version: 5.0.3
+      version: 5.0.4
     ioredis:
       specifier: ^6.0.0
       version: 6.1.1
@@ -349,7 +349,7 @@ importers:
     devDependencies:
       '@hono/node-server':
         specifier: 'catalog:'
-        version: 2.1.11(hono@5.0.3)
+        version: 2.1.11(hono@5.0.4)
       '@kohaku-ui/client':
         specifier: workspace:^
         version: link:../../packages/client
@@ -409,7 +409,7 @@ importers:
         version: 19.3.0(@types/react@19.3.3)
       hono:
         specifier: 'catalog:'
-        version: 5.0.3
+        version: 5.0.4
       mermaid:
         specifier: 'catalog:'
         version: 12.4.1
@@ -515,7 +515,7 @@ importers:
         version: 3.0.100(zod@4.6.7)
       '@hono/node-server':
         specifier: 'catalog:'
-        version: 2.1.11(hono@5.0.3)
+        version: 2.1.11(hono@5.0.4)
       '@kohaku-ui-sample/parts':
         specifier: workspace:^
         version: link:../sample-parts
@@ -578,7 +578,7 @@ importers:
         version: 1.10.0
       hono:
         specifier: 'catalog:'
-        version: 5.0.3
+        version: 5.0.4
       jsdom:
         specifier: 'catalog:'
         version: 31.0.1
@@ -881,7 +881,7 @@ importers:
         version: 7.8.0
       hono:
         specifier: 'catalog:'
-        version: 5.0.3
+        version: 5.0.4
       tsx:
         specifier: 'catalog:'
         version: 4.23.15
@@ -1020,7 +1020,7 @@ importers:
         version: 26.6.11
       hono:
         specifier: 'catalog:'
-        version: 5.0.3
+        version: 5.0.4
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
@@ -1177,7 +1177,7 @@ importers:
         version: link:../storage-memory
       hono:
         specifier: 'catalog:'
-        version: 5.0.3
+        version: 5.0.4
     devDependencies:
       '@kohaku-ui/host-mcp-apps':
         specifier: workspace:^
@@ -1325,7 +1325,7 @@ importers:
         version: link:../spec-core
       hono:
         specifier: 'catalog:'
-        version: 5.0.3
+        version: 5.0.4
     devDependencies:
       '@kohaku-ui/lineage':
         specifier: workspace:^
@@ -4066,8 +4066,8 @@ packages:
     resolution: {integrity: sha512-p981GJXImXdtToFBi2P9SiopUeDDqGiFYj/J29F0bNw9QiiTS/pyU5MwA2VhJCOdg0BD9rCamVrxVSv23PxPeg==}
     engines: {node: '>=16.9.0'}
 
-  hono@5.0.3:
-    resolution: {integrity: sha512-2xMH6gh8+aX9cAOtx+IflNZIwEHP5tvs7ENACWW07kyAIAdSqKl3XkfcTvZLfIgmAuPvhOSVcCW6toMOMpHANw==}
+  hono@5.0.4:
+    resolution: {integrity: sha512-W/f29eDpgufXaNC7fciTRv5kWzK8clsJ5a6iK2qqqFA/z+t+Px7XkzV57TTwwOPLZEi2eCzYBEePyJ/vHQQ4nQ==}
     engines: {node: '>=22.12.0'}
 
   hookable@5.5.3:
@@ -5793,9 +5793,9 @@ snapshots:
     dependencies:
       hono: 4.13.24
 
-  '@hono/node-server@2.1.11(hono@5.0.3)':
+  '@hono/node-server@2.1.11(hono@5.0.4)':
     dependencies:
-      hono: 5.0.3
+      hono: 5.0.4
 
   '@iconify-json/simple-icons@1.2.106':
     dependencies:
@@ -7285,7 +7285,7 @@ snapshots:
 
   hono@4.13.24: {}
 
-  hono@5.0.3: {}
+  hono@5.0.4: {}
 
   hookable@5.5.3: {}
 
